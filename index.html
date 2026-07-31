@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nehemiah Project — Rise Up and Build | New City Assemblies</title>
+<meta name="description" content="The Nehemiah Project is New City Assemblies' capital campaign to build a permanent home for discipleship, leadership training, and Kingdom impact in Kaduna, Nigeria.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="The Nehemiah Project — Rise Up and Build">
+<meta property="og:description" content="Join New City Assemblies in building a permanent home for the next generation in Kaduna, Nigeria.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Nehemiah Project — Rise Up and Build">
+<meta name="twitter:description" content="Join New City Assemblies in building a permanent home for the next generation in Kaduna, Nigeria.">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FundingScheme",
+  "name": "The Nehemiah Project",
+  "description": "Capital campaign by New City Assemblies to construct a permanent ministry home in Kaduna, Nigeria.",
+  "funder": {
+    "@type": "Organization",
+    "name": "New City Assemblies",
+    "address": "Kaduna, Nigeria"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0F172A',
+          stone: '#F7F6F1',
+          stone2: '#ECE9E1',
+          brick: '#4C2A86',
+          brickdark: '#341C5C',
+          brass: '#D4AF37',
+          slate: '#241546',
+          char: '#232733',
+          success: '#1B5E3F',
+          successdark: '#123C29'
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --ink:#0F172A; --stone:#F7F6F1; --stone2:#ECE9E1;
+    --brick:#4C2A86; --brickdark:#341C5C; --brass:#D4AF37; --slate:#241546; --char:#232733;
+    --success:#1B5E3F; --successdark:#123C29;
+  }
+  *{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  }
+  body{ background: var(--stone); color: var(--char); font-family:'Inter',sans-serif; overflow-x:hidden; }
+  h1,h2,h3,h4,.font-display{ font-family:'Fraunces',serif; }
+  .mono{ font-family:'IBM Plex Mono',monospace; }
+
+  /* Loading screen */
+  #loader{ position:fixed; inset:0; background:var(--ink); z-index:9999; display:flex; align-items:center; justify-content:center; transition:opacity .6s ease, visibility .6s ease; }
+  #loader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .brick-loader{ display:flex; flex-direction:column-reverse; gap:4px; }
+  .brick-loader-row{ display:flex; gap:4px; }
+  .brick-loader-row span{ width:18px; height:10px; background:var(--brass); opacity:0; animation: brickPop .9s ease forwards; border-radius:1px; }
+
+  @keyframes brickPop{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:translateY(0); } }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.1s; }
+  .reveal-delay-2{ transition-delay:.2s; }
+  .reveal-delay-3{ transition-delay:.3s; }
+
+  /* Nav */
+  #navbar{ transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+  #navbar.scrolled{ background-color: rgba(21,23,26,0.92); backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+
+  /* Hero mortar-line texture */
+  .mortar-lines{
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 38px, rgba(247,246,241,.06) 38px, rgba(247,246,241,.06) 40px);
+  }
+
+  /* Signature: Wall progress meter */
+  .wall-wrap{ display:grid; grid-template-columns:repeat(20,1fr); gap:5px; }
+  .wall-row{ display:grid; grid-template-columns:repeat(20,1fr); gap:5px; grid-column:1/-1; }
+  .brick-cell{ aspect-ratio: 2.2/1; background: rgba(154,74,43,.12); border-radius:2px; position:relative; overflow:hidden; }
+  .brick-cell.filled{ background: linear-gradient(160deg, var(--brick), var(--brickdark)); animation: layBrick .5s ease forwards; }
+  .brick-cell.filled::after{ content:''; position:absolute; inset:0; background: linear-gradient(120deg, rgba(255,255,255,.18), transparent 60%); }
+  @keyframes layBrick{ from{ opacity:0; transform:scale(.6) translateY(6px); } to{ opacity:1; transform:scale(1) translateY(0); } }
+
+  /* Glassmorphism */
+  .glass{ background: rgba(255,255,255,0.08); backdrop-filter: blur(14px) saturate(140%); border:1px solid rgba(255,255,255,0.14); }
+  .glass-light{ background: rgba(255,255,255,0.65); backdrop-filter: blur(16px); border:1px solid rgba(255,255,255,0.6); }
+
+  /* Timeline (masonry / stepped courses, echoes brick coursing) */
+  .course-line{ background: repeating-linear-gradient(to bottom, var(--brass) 0 2px, transparent 2px 14px); }
+
+  /* Card hover lift */
+  .lift{ transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease; }
+  .lift:hover{ transform: translateY(-6px); box-shadow: 0 24px 48px -12px rgba(21,23,26,.25); }
+
+  /* Accordion */
+  .accordion-content{ max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.2,.7,.2,1); }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--stone); }
+  ::-webkit-scrollbar-thumb{ background:var(--brass); border-radius:6px; }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible{ outline:3px solid var(--brass); outline-offset:3px; }
+
+  /* Toast */
+  #toast{ transform:translateY(140%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  #toast.show{ transform:translateY(0); }
+
+  /* Lightbox */
+  #lightbox{ opacity:0; pointer-events:none; transition:opacity .3s ease; }
+  #lightbox.show{ opacity:1; pointer-events:auto; }
+
+  /* Floating buttons */
+  .floating-btn{ transition: transform .3s ease, box-shadow .3s ease; }
+  .floating-btn:hover{ transform: translateY(-4px) scale(1.04); }
+
+  /* Gradient text */
+  .grad-text{ background: linear-gradient(100deg, #D7B36A, #9A4A2B); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* Testimonial slider */
+  .t-track{ display:flex; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .t-slide{ flex:0 0 100%; }
+
+  /* Number ticker */
+  .ticker{ font-variant-numeric: tabular-nums; }
+
+  /* Photo masonry */
+  .masonry{ columns: 1; column-gap: 1rem; }
+  @media(min-width:640px){ .masonry{ columns:2; } }
+  @media(min-width:1024px){ .masonry{ columns:3; } }
+  .masonry > div{ break-inside: avoid; margin-bottom:1rem; }
+
+  .btn-primary{ background: linear-gradient(135deg, var(--brick), var(--brickdark)); }
+  .btn-primary:hover{ filter:brightness(1.08); }
+
+  input[type=range]{ accent-color: var(--brick); }
+</style>
+</head>
+
+<body class="antialiased">
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="text-center">
+    <div class="brick-loader mx-auto mb-6" style="width:200px;">
+      <div class="brick-loader-row"><span style="animation-delay:.05s"></span><span style="animation-delay:.1s"></span><span style="animation-delay:.15s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.25s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.35s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.45s"></span></div>
+      <div class="brick-loader-row"><span style="animation-delay:.15s"></span><span style="animation-delay:.2s"></span><span style="animation-delay:.25s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.35s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.5s"></span></div>
+      <div class="brick-loader-row"><span style="animation-delay:.25s"></span><span style="animation-delay:.3s"></span><span style="animation-delay:.35s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.45s"></span><span style="animation-delay:.5s"></span><span style="animation-delay:.55s"></span></div>
+    </div>
+    <p class="text-stone/60 mono text-xs tracking-[0.3em] uppercase">Laying the foundation</p>
+  </div>
+</div>
+
+<!-- ============ SKIP LINK ============ -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:bg-brass focus:text-ink focus:px-4 focus:py-2 focus:rounded">Skip to main content</a>
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between" aria-label="Primary">
+    <a href="#hero" class="flex items-center gap-2.5 text-stone font-display text-lg font-semibold tracking-tight">
+      <!-- LOGO: replace src below with your ministry logo file (transparent PNG/SVG recommended, ~80x80px) -->
+      <img src="LOGO-PLACEHOLDER.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="New City Assemblies logo" class="w-9 h-9 object-contain rounded-sm">
+      <span class="w-9 h-9 rounded-sm bg-gradient-to-br from-brass to-brick items-center justify-center text-ink text-sm hidden"><i class="fa-solid fa-tower-observation" aria-hidden="true"></i></span>
+      Nehemiah Project
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-stone/80 text-sm font-medium">
+      <a href="#story" class="hover:text-brass transition-colors">Our Story</a>
+      <a href="#why" class="hover:text-brass transition-colors">Why This Project</a>
+      <a href="#property" class="hover:text-brass transition-colors">The Property</a>
+      <a href="#leadership" class="hover:text-brass transition-colors">Leadership</a>
+      <a href="#progress" class="hover:text-brass transition-colors">Progress</a>
+      <a href="#partner" class="hover:text-brass transition-colors">Partner</a>
+      <a href="#faq" class="hover:text-brass transition-colors">FAQ</a>
+      <a href="#contact" class="hover:text-brass transition-colors">Contact</a>
+    </div>
+    <a href="#partner" class="hidden lg:inline-flex items-center gap-2 btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-brick/20">
+      Become a Partner <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+    </a>
+    <button id="menuBtn" class="lg:hidden text-stone text-xl" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden bg-ink/98 backdrop-blur-lg px-6 pb-6 pt-2">
+    <div class="flex flex-col gap-4 text-stone/85 text-base">
+      <a href="#story" class="mobile-link">Our Story</a>
+      <a href="#why" class="mobile-link">Why This Project</a>
+      <a href="#property" class="mobile-link">The Property</a>
+      <a href="#leadership" class="mobile-link">Leadership</a>
+      <a href="#progress" class="mobile-link">Progress</a>
+      <a href="#partner" class="mobile-link">Partner</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#partner" class="btn-primary text-white text-center font-semibold px-5 py-3 rounded-full mt-2">Become a Partner</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative min-h-screen flex items-end sm:items-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80" alt="" class="w-full h-full object-cover" loading="eager">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/50"></div>
+    <div class="absolute inset-0 mortar-lines"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-16 sm:pb-0 w-full">
+    <p class="reveal in mono text-brass/90 text-xs sm:text-sm tracking-[0.35em] uppercase mb-5">New City Assemblies · Kaduna, Nigeria</p>
+    <h1 class="reveal in font-display text-5xl sm:text-7xl lg:text-8xl text-stone font-semibold leading-[0.95] mb-6">
+      The Nehemiah<br>Project
+    </h1>
+    <p class="reveal in reveal-delay-1 font-display italic text-2xl sm:text-3xl text-brass mb-6">Rise Up and Build.</p>
+    <p class="reveal in reveal-delay-2 text-stone/75 text-base sm:text-lg max-w-xl mb-10 leading-relaxed">
+      Fourteen years ago, a small group met in a living room to pray for this city.
+      Today we're building a permanent home — for worship, for discipleship, and for a generation not yet born.
+    </p>
+    <div class="reveal in reveal-delay-3 flex flex-wrap gap-4">
+      <a href="#partner" class="btn-primary text-white font-semibold px-7 py-4 rounded-full shadow-xl shadow-brick/25 inline-flex items-center gap-2">
+        Become a Kingdom Partner <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+      </a>
+      <a href="#vision-book" class="glass text-stone font-semibold px-7 py-4 rounded-full inline-flex items-center gap-2 hover:bg-white/15 transition-colors">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i> Download Vision Book
+      </a>
+      <a href="#vision-film" class="text-stone font-semibold px-2 py-4 inline-flex items-center gap-2 group">
+        <span class="w-11 h-11 rounded-full border border-stone/40 flex items-center justify-center group-hover:bg-brass group-hover:border-brass group-hover:text-ink transition-colors">
+          <i class="fa-solid fa-play text-xs" aria-hidden="true"></i>
+        </span>
+        Watch Vision Film
+      </a>
+    </div>
+  </div>
+
+  <a href="#vision-film" class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-stone/60 text-xs mono tracking-widest uppercase animate-bounce" aria-label="Scroll down">
+    Scroll <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+  </a>
+</section>
+
+<!-- ============ VISION FILM ============ -->
+<section id="vision-film" class="py-24 sm:py-32 bg-ink text-stone">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center">
+    <p class="reveal mono text-brass text-xs tracking-[0.3em] uppercase mb-4">Watch</p>
+    <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold mb-6">The Vision Film</h2>
+    <p class="reveal reveal-delay-1 text-stone/70 max-w-2xl mx-auto mb-12 leading-relaxed">
+      Four minutes that tell the story of where we've been, and a clear picture of where God is taking us.
+    </p>
+    <div class="reveal reveal-delay-2 relative rounded-2xl overflow-hidden shadow-2xl shadow-black/40 border border-white/10" style="aspect-ratio:16/9;">
+      <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="The Nehemiah Project Vision Film" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR STORY (brick-course timeline) ============ -->
+<section id="story" class="py-24 sm:py-32">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-16">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Built One Course at a Time</h2>
+    </div>
+
+    <div class="relative pl-8 sm:pl-12">
+      <div class="absolute left-0 sm:left-2 top-0 bottom-0 w-[2px] course-line"></div>
+
+      <!-- timeline items -->
+      <div class="reveal relative mb-14">
+        <span class="absolute -left-8 sm:-left-12 top-1 w-4 h-4 rounded-sm bg-brass"></span>
+        <p class="mono text-brick text-sm mb-1">2010</p>
+        <h3 class="font-display text-xl font-semibold mb-2">A Call Into Ministry</h3>
+        <p class="text-char/70 leading-relaxed">Our founding pastors sensed a clear call to plant a church in Kaduna — with nothing more than conviction and a handful of names.</p>
+      </div>
+
+      <div class="reveal relative mb-14">
+        <span class="absolute -left-8 sm:-left-12 top-1 w-4 h-4 rounded-sm bg-brass"></span>
+        <p class="mono text-brick text-sm mb-1">2011 – 2015</p>
+        <h3 class="font-display text-xl font-semibold mb-2">Discipleship in a Living Room</h3>
+        <p class="text-char/70 leading-relaxed">Before there was a building, there was a living room. Small groups gathered weekly to study Scripture, pray, and disciple one another.</p>
+      </div>
+
+      <div class="reveal relative mb-14">
+        <span class="absolute -left-8 sm:-left-12 top-1 w-4 h-4 rounded-sm bg-brass"></span>
+        <p class="mono text-brick text-sm mb-1">2022</p>
+        <h3 class="font-display text-xl font-semibold mb-2">Official Launch</h3>
+        <p class="text-char/70 leading-relaxed">New City Assemblies officially launched as a local church, with the living-room fellowship growing into a congregation.</p>
+      </div>
+
+      <div class="reveal relative mb-14">
+        <span class="absolute -left-8 sm:-left-12 top-1 w-4 h-4 rounded-sm bg-brass"></span>
+        <p class="mono text-brick text-sm mb-1">2022 – 2025</p>
+        <h3 class="font-display text-xl font-semibold mb-2">Several Relocations</h3>
+        <p class="text-char/70 leading-relaxed">We've moved locations four times in three years — each move a reminder that rented space cannot hold a permanent vision.</p>
+      </div>
+
+      <div class="reveal relative">
+        <span class="absolute -left-8 sm:-left-12 top-1 w-4 h-4 rounded-sm bg-brick"></span>
+        <p class="mono text-brick text-sm mb-1">Today</p>
+        <h3 class="font-display text-xl font-semibold mb-2">The Opportunity in Front of Us</h3>
+        <p class="text-char/70 leading-relaxed">A parcel of land is available in a growing part of Kaduna — enough to build a permanent home for worship, training, and community for decades to come.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY THIS PROJECT ============ -->
+<section id="why" class="py-24 sm:py-32 bg-stone2">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-16 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Why This Project</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char mb-4">A Home for What Comes Next</h2>
+      <p class="reveal reveal-delay-1 text-char/70 leading-relaxed">Every ministry below is already happening. This project simply gives each one a permanent place to grow.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- reusable card component pattern -->
+      <div class="reveal lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">A Permanent Home</h3>
+        <p class="text-char/65 text-sm leading-relaxed">No more rented halls or last-minute relocations — a stable address to build long-term ministry.</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Discipleship</h3>
+        <p class="text-char/65 text-sm leading-relaxed">Dedicated rooms for small groups to grow in faith the way our very first members did.</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Leadership Development</h3>
+        <p class="text-char/65 text-sm leading-relaxed">A space to train the next generation of pastors, elders, and ministry leaders.</p>
+      </div>
+      <div class="reveal reveal-delay-3 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Bible Training School</h3>
+        <p class="text-char/65 text-sm leading-relaxed">A classroom home for sound biblical teaching, open to the wider church community.</p>
+      </div>
+      <div class="reveal lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-child-reaching" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Children's Ministry</h3>
+        <p class="text-char/65 text-sm leading-relaxed">Safe, dedicated space for children to learn Scripture in a way built just for them.</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Youth Ministry</h3>
+        <p class="text-char/65 text-sm leading-relaxed">A place young people can call their own as they navigate faith and identity.</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-hand-holding-hand" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Community Impact</h3>
+        <p class="text-char/65 text-sm leading-relaxed">A base for outreach, relief efforts, and practical care for our neighbors in Kaduna.</p>
+      </div>
+      <div class="reveal reveal-delay-3 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <div class="w-12 h-12 rounded-lg bg-brick/10 text-brick flex items-center justify-center text-lg mb-5"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+        <h3 class="font-display text-lg font-semibold mb-2">Future Generations</h3>
+        <p class="text-char/65 text-sm leading-relaxed">A legacy building future members will inherit, rather than a story of what we once rented.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PROPERTY ============ -->
+<section id="property" class="py-24 sm:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">The Property</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">The Ground We're Standing On</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-4 mb-10" id="propertyGallery">
+      <img data-full="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400&q=80" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=700&q=70" loading="lazy" alt="Aerial view of the project site" class="reveal gallery-img lift rounded-2xl object-cover w-full h-72 cursor-pointer col-span-2 row-span-2">
+      <img data-full="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=80" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=70" loading="lazy" alt="View of surrounding land" class="reveal reveal-delay-1 gallery-img lift rounded-2xl object-cover w-full h-[136px] cursor-pointer">
+      <img data-full="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=1400&q=80" src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=700&q=70" loading="lazy" alt="Roadside view of the site" class="reveal reveal-delay-2 gallery-img lift rounded-2xl object-cover w-full h-[136px] cursor-pointer">
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div class="reveal rounded-2xl overflow-hidden border border-black/10 h-80 relative">
+        <div class="absolute inset-0 bg-slate/90 flex flex-col items-center justify-center text-stone gap-3">
+          <i class="fa-solid fa-map-location-dot text-4xl text-brass" aria-hidden="true"></i>
+          <p class="mono text-xs tracking-widest uppercase text-stone/70">Google Map Placeholder</p>
+          <p class="text-sm text-stone/60">Kaduna, Kaduna State, Nigeria</p>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1 space-y-5">
+        <div class="flex gap-4 items-start">
+          <i class="fa-solid fa-road text-brick mt-1" aria-hidden="true"></i>
+          <p class="text-char/75 leading-relaxed"><strong class="text-char">Accessible location</strong> along a growing corridor with strong visibility and easy access for members and visitors.</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <i class="fa-solid fa-ruler-combined text-brick mt-1" aria-hidden="true"></i>
+          <p class="text-char/75 leading-relaxed"><strong class="text-char">Sufficient acreage</strong> to build in phases — sanctuary first, followed by classrooms, offices, and outdoor space.</p>
+        </div>
+        <div class="flex gap-4 items-start">
+          <i class="fa-solid fa-shield-heart text-brick mt-1" aria-hidden="true"></i>
+          <p class="text-char/75 leading-relaxed"><strong class="text-char">Secure documentation</strong> with title verification completed and legal processes in progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISION BOOK ============ -->
+<section id="vision-book" class="py-24 sm:py-32 bg-ink text-stone overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal flex justify-center">
+      <div class="relative w-64 sm:w-72" style="perspective:1200px;">
+        <div class="rounded-r-md rounded-l-sm shadow-2xl shadow-black/50 border-l-8 border-brickdark bg-gradient-to-br from-slate to-ink p-8 aspect-[3/4] flex flex-col justify-between" style="transform:rotateY(-8deg); transform-style:preserve-3d;">
+          <div>
+            <p class="mono text-brass/70 text-[10px] tracking-[0.3em] uppercase mb-3">New City Assemblies</p>
+            <h3 class="font-display text-2xl font-semibold leading-tight">The Nehemiah<br>Project</h3>
+          </div>
+          <div class="flex items-center gap-2 text-brass/80">
+            <i class="fa-solid fa-book text-2xl" aria-hidden="true"></i>
+            <span class="mono text-xs">Vision Book</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="mono text-brass text-xs tracking-[0.3em] uppercase mb-4">Read The Full Vision</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-semibold mb-5">Our Vision Book</h2>
+      <p class="text-stone/70 leading-relaxed mb-8">Every detail of the plan — the story, the site, the budget, and the timeline — in one document you can read at your own pace, print, or share with your church.</p>
+      <a href="#" id="downloadBookBtn" class="btn-primary text-white font-semibold px-7 py-4 rounded-full inline-flex items-center gap-3 shadow-xl shadow-brick/20">
+        <i class="fa-solid fa-file-pdf text-lg" aria-hidden="true"></i> Download Vision Book (PDF)
+      </a>
+      <p class="text-stone/40 text-xs mt-4 mono"><span id="downloadCount">1,284</span> downloads so far</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR IMPACT (counters) ============ -->
+<section id="impact" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-16 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Our Impact</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">What God Has Already Done</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="reveal">
+        <p class="font-display text-5xl font-semibold text-brick ticker" data-count="300" data-suffix="+">0</p>
+        <p class="mono text-xs uppercase tracking-widest text-char/60 mt-2">Lives Impacted</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="font-display text-5xl font-semibold text-brick ticker" data-count="4">0</p>
+        <p class="mono text-xs uppercase tracking-widest text-char/60 mt-2">Worship Locations</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="font-display text-5xl font-semibold text-brick ticker" data-count="14">0</p>
+        <p class="mono text-xs uppercase tracking-widest text-char/60 mt-2">Years of Ministry</p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <p class="font-display text-5xl font-semibold text-brick ticker" data-count="12" data-suffix="+">0</p>
+        <p class="mono text-xs uppercase tracking-widest text-char/60 mt-2">Communities Reached</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEET THE LEADERSHIP ============ -->
+<section id="leadership" class="py-24 sm:py-32 bg-stone2">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-6 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Meet the Leadership</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char mb-5">The People Stewarding This Vision</h2>
+      <p class="reveal reveal-delay-1 text-char/70 leading-relaxed">Every gift toward the Nehemiah Project passes through real oversight, not a single individual. Here's who is accountable for it.</p>
+    </div>
+
+    <!-- Governance note -->
+    <div class="reveal reveal-delay-2 max-w-3xl mx-auto mb-16 rounded-2xl bg-white border border-black/5 p-7 sm:p-8 flex gap-5 items-start shadow-sm">
+      <div class="w-11 h-11 shrink-0 rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg">
+        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+      </div>
+      <p class="text-char/70 text-sm sm:text-base leading-relaxed">
+        <strong class="text-char">Governance &amp; accountability:</strong> The Nehemiah Project is overseen by New City Assemblies' Project Oversight Committee, a body distinct from day-to-day ministry leadership. All disbursements require multi-signatory approval, funds are reconciled monthly against the project budget, and partners receive regular financial reporting — see the FAQ below for how updates are shared.
+      </p>
+    </div>
+
+    <!-- Leadership grid (reusable card component) -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal lift bg-white rounded-2xl p-6 text-center shadow-sm border border-black/5">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slate to-ink flex items-center justify-center text-stone/70 text-3xl mb-5 relative overflow-hidden">
+          <img
+              src="images/leaders/lead-pastor.jpg"
+              alt="Pastor Gabriel Muyiwa"
+              class="w-full h-full object-cover"
+           />
+        </div>
+        <h3 class="font-display text-lg font-semibold mb-1">Gabriel Muyiwa</h3>
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">Lead Pastor &amp; Project Convener</p>
+        <p class="text-char/60 text-sm leading-relaxed">Casts the vision for the project and reports progress directly to the congregation and partners.</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift bg-white rounded-2xl p-6 text-center shadow-sm border border-black/5">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slate to-ink flex items-center justify-center text-stone/70 text-3xl mb-5 relative overflow-hidden">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </div>
+        <h3 class="font-display text-lg font-semibold mb-1">[Committee Chair Name]</h3>
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">Oversight Committee Chairman</p>
+        <p class="text-char/60 text-sm leading-relaxed">Chairs the committee responsible for approving expenditure and reviewing project milestones.</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift bg-white rounded-2xl p-6 text-center shadow-sm border border-black/5">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slate to-ink flex items-center justify-center text-stone/70 text-3xl mb-5 relative overflow-hidden">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </div>
+        <h3 class="font-display text-lg font-semibold mb-1">[Finance Lead Name]</h3>
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">Finance &amp; Accountability Officer</p>
+        <p class="text-char/60 text-sm leading-relaxed">Maintains project accounts, reconciliations, and prepares reports shared with partners.</p>
+      </div>
+      <div class="reveal reveal-delay-3 lift bg-white rounded-2xl p-6 text-center shadow-sm border border-black/5">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-slate to-ink flex items-center justify-center text-stone/70 text-3xl mb-5 relative overflow-hidden">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </div>
+        <h3 class="font-display text-lg font-semibold mb-1">[Advisor Name]</h3>
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">Legal &amp; Project Advisor</p>
+        <p class="text-char/60 text-sm leading-relaxed">Advises on land title, contracts, and regulatory compliance throughout construction.</p>
+      </div>
+    </div>
+    <p class="reveal text-center text-char/40 text-xs mt-10 mono">Photos shown are placeholders — replace each avatar with a professional headshot.</p>
+  </div>
+</section>
+
+<!-- ============ LIVE FUNDRAISING PROGRESS (signature: the wall) ============ -->
+<section id="progress" class="py-24 sm:py-32 bg-stone2">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-12">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Live Progress</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char mb-4">Watch the Wall Go Up</h2>
+      <p class="reveal reveal-delay-1 text-char/70 max-w-xl mx-auto leading-relaxed">Like Nehemiah's wall, this is being built one gift at a time. Every brick below represents 5% of our goal.</p>
+    </div>
+
+    <div class="reveal bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-black/5">
+      <div class="wall-wrap mb-8" id="wallGrid" role="img" aria-label="Fundraising progress shown as a wall of bricks"></div>
+
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-3">
+        <div>
+          <p class="mono text-xs uppercase tracking-widest text-char/50">Raised</p>
+          <p class="font-display text-3xl sm:text-4xl font-semibold text-brick">₦<span id="raisedAmount" class="ticker">0</span></p>
+        </div>
+        <div class="text-right">
+          <p class="mono text-xs uppercase tracking-widest text-char/50">Goal</p>
+          <p class="font-display text-2xl font-semibold text-char/70">₦<span id="targetAmount">0</span></p>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-stone2 rounded-full overflow-hidden mb-2">
+        <div id="progressBar" class="h-full btn-primary rounded-full" style="width:0%; transition:width 1.8s cubic-bezier(.2,.7,.2,1);"></div>
+      </div>
+      <p class="text-right mono text-sm text-char/60"><span id="progressPercent">0</span>% funded</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAYS TO PARTNER ============ -->
+<section id="partner" class="py-24 sm:py-32">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-16 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Ways to Partner</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Everyone Has a Part to Play</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      <div class="reveal lift bg-white rounded-2xl p-6 shadow-sm border border-black/5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-praying-hands" aria-hidden="true"></i></div>
+        <h3 class="font-display font-semibold mb-2">Pray With Us</h3>
+        <p class="text-char/60 text-sm leading-relaxed">Join our prayer chain for the project.</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift bg-white rounded-2xl p-6 shadow-sm border border-black/5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-coins" aria-hidden="true"></i></div>
+        <h3 class="font-display font-semibold mb-2">Give Financially</h3>
+        <p class="text-char/60 text-sm leading-relaxed">One-time or recurring giving toward the goal.</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift bg-white rounded-2xl p-6 shadow-sm border border-black/5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+        <h3 class="font-display font-semibold mb-2">Introduce Us</h3>
+        <p class="text-char/60 text-sm leading-relaxed">Connect us with partners who share this vision.</p>
+      </div>
+      <div class="reveal reveal-delay-3 lift bg-white rounded-2xl p-6 shadow-sm border border-black/5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></div>
+        <h3 class="font-display font-semibold mb-2">Volunteer</h3>
+        <p class="text-char/60 text-sm leading-relaxed">Give your time and hands to the build.</p>
+      </div>
+      <div class="reveal lift bg-white rounded-2xl p-6 shadow-sm border border-black/5 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-brick/10 text-brick flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div>
+        <h3 class="font-display font-semibold mb-2">Professional Support</h3>
+        <p class="text-char/60 text-sm leading-relaxed">Offer legal, architectural, or engineering expertise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANK DETAILS ============ -->
+<section id="give" class="py-24 sm:py-32 bg-ink text-stone">
+  <div class="max-w-2xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-12">
+      <p class="reveal mono text-brass text-xs tracking-[0.3em] uppercase mb-4">Give Directly</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold">Project Account</h2>
+    </div>
+
+    <div class="reveal glass rounded-2xl p-8 sm:p-10">
+      <div class="space-y-6">
+        <div class="flex justify-between items-center gap-4 border-b border-white/10 pb-5">
+          <div>
+            <p class="mono text-xs uppercase tracking-widest text-stone/50 mb-1">Account Name</p>
+            <p class="font-medium text-lg" id="accName">New City Assemblies – Project Account</p>
+          </div>
+          <button class="copy-btn shrink-0 w-10 h-10 rounded-full border border-white/20 hover:bg-brass hover:text-ink hover:border-brass transition-colors" data-copy="acc-name" aria-label="Copy account name"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        </div>
+        <div class="flex justify-between items-center gap-4 border-b border-white/10 pb-5">
+          <div>
+            <p class="mono text-xs uppercase tracking-widest text-stone/50 mb-1">Account Number</p>
+            <p class="font-medium text-lg mono" id="accNumber">0123456789</p>
+          </div>
+          <button class="copy-btn shrink-0 w-10 h-10 rounded-full border border-white/20 hover:bg-brass hover:text-ink hover:border-brass transition-colors" data-copy="acc-number" aria-label="Copy account number"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+        </div>
+        <div>
+          <p class="mono text-xs uppercase tracking-widest text-stone/50 mb-1">Bank</p>
+          <p class="font-medium text-lg">Fidelity Bank PLC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOREIGN PARTNERS ============ -->
+<section id="foreign" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Foreign Partners</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Giving From Outside Nigeria</h2>
+      <p class="reveal reveal-delay-1 text-char/70 mt-4 leading-relaxed">International partners can give directly via any of the domiciliary accounts below.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">USD Account</p>
+        <p class="text-char/70 text-sm mb-1">Account Number</p>
+        <p class="font-medium mono mb-4">2233445566</p>
+        <p class="text-char/70 text-sm mb-1">SWIFT Code</p>
+        <p class="font-medium mono">GTBINGLA</p>
+      </div>
+      <div class="reveal reveal-delay-1 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">GBP Account</p>
+        <p class="text-char/70 text-sm mb-1">Account Number</p>
+        <p class="font-medium mono mb-4">3344556677</p>
+        <p class="text-char/70 text-sm mb-1">SWIFT Code</p>
+        <p class="font-medium mono">GTBINGLA</p>
+      </div>
+      <div class="reveal reveal-delay-2 lift bg-white rounded-2xl p-7 shadow-sm border border-black/5">
+        <p class="mono text-xs uppercase tracking-widest text-brick mb-3">EUR Account</p>
+        <p class="text-char/70 text-sm mb-1">Account Number</p>
+        <p class="font-medium mono mb-4">4455667788</p>
+        <p class="text-char/70 text-sm mb-1">SWIFT Code</p>
+        <p class="font-medium mono">GTBINGLA</p>
+      </div>
+    </div>
+    <p class="reveal reveal-delay-3 text-center text-char/50 text-sm mt-8">For wire transfer assistance, contact our partnerships team via WhatsApp or email below.</p>
+  </div>
+</section>
+
+<!-- ============ WHATSAPP ============ -->
+<section class="py-20">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="reveal rounded-2xl bg-gradient-to-br from-success to-successdark p-10 sm:p-14 text-center text-white">
+      <i class="fa-brands fa-whatsapp text-5xl mb-5" aria-hidden="true"></i>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold mb-3">Need to Speak With Us?</h2>
+      <p class="text-white/80 max-w-lg mx-auto mb-8 leading-relaxed">Whether you have questions about giving, the property, or how to get involved — our team is one message away.</p>
+      <a href="https://wa.me/2347036376858" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-white text-success font-semibold px-7 py-4 rounded-full hover:bg-stone transition-colors">
+        <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="py-24 sm:py-32 bg-stone2">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-14">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">FAQ</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Common Questions</h2>
+    </div>
+
+    <div class="space-y-3" id="accordionWrap">
+      <!-- items generated with same structure -->
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          Why are you buying instead of renting?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">We've relocated four times in three years. Renting means we can never fully build out classrooms, offices, or long-term ministry infrastructure — ownership gives us the stability to invest in permanent growth.</p>
+        </div>
+      </div>
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          Who manages the funds?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">All funds are managed by the church's board and finance committee under our existing governance structure, with regular reporting to the congregation and partners.</p>
+        </div>
+      </div>
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          Can I partner from outside Nigeria?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">Yes. We have USD, GBP, and EUR accounts set up specifically for international partners — see the Foreign Partners section above.</p>
+        </div>
+      </div>
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          Can I give anonymously?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">Absolutely. Simply let our finance team know at the time of giving, and your name will be withheld from any public acknowledgment.</p>
+        </div>
+      </div>
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          How do I receive updates?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">Partners receive quarterly updates by email, plus regular posts in the Latest Updates section of this page.</p>
+        </div>
+      </div>
+      <div class="reveal accordion-item bg-white rounded-xl border border-black/5 overflow-hidden">
+        <button class="accordion-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-medium" aria-expanded="false">
+          Can my church or company partner?
+          <i class="fa-solid fa-plus text-brick transition-transform" aria-hidden="true"></i>
+        </button>
+        <div class="accordion-content px-6">
+          <p class="text-char/65 pb-5 leading-relaxed">Yes — we welcome partnership from other churches, ministries, and businesses. Reach out via WhatsApp or email to discuss a partnership package.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-24 sm:py-32 bg-ink text-stone overflow-hidden">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center mb-14">
+    <p class="reveal mono text-brass text-xs tracking-[0.3em] uppercase mb-4">Voices</p>
+    <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold">What Our Community Says</h2>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 relative">
+    <div class="overflow-hidden">
+      <div class="t-track" id="tTrack">
+        <div class="t-slide px-2">
+          <div class="glass rounded-2xl p-8 sm:p-10 text-center">
+            <i class="fa-solid fa-quote-left text-brass/50 text-2xl mb-5" aria-hidden="true"></i>
+            <p class="text-lg sm:text-xl leading-relaxed mb-6">"I remember when we were eleven people in a living room. Watching this vision become a building is proof of what patient obedience looks like."</p>
+            <p class="font-semibold">Deacon Samuel A.</p>
+            <p class="text-stone/50 text-sm">Founding Member</p>
+          </div>
+        </div>
+        <div class="t-slide px-2">
+          <div class="glass rounded-2xl p-8 sm:p-10 text-center">
+            <i class="fa-solid fa-quote-left text-brass/50 text-2xl mb-5" aria-hidden="true"></i>
+            <p class="text-lg sm:text-xl leading-relaxed mb-6">"My children have grown up in four different rented halls. Knowing they'll finally have a permanent children's ministry space means everything to our family."</p>
+            <p class="font-semibold">Mrs. Grace O.</p>
+            <p class="text-stone/50 text-sm">Church Member</p>
+          </div>
+        </div>
+        <div class="t-slide px-2">
+          <div class="glass rounded-2xl p-8 sm:p-10 text-center">
+            <i class="fa-solid fa-quote-left text-brass/50 text-2xl mb-5" aria-hidden="true"></i>
+            <p class="text-lg sm:text-xl leading-relaxed mb-6">"We partnered from abroad because the vision was clear and the reporting was transparent. It's rare to find a project this well-organized."</p>
+            <p class="font-semibold">Pastor David K.</p>
+            <p class="text-stone/50 text-sm">Partner Church, UK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center gap-2 mt-8" id="tDots"></div>
+  </div>
+</section>
+
+<!-- ============ PHOTO GALLERY (masonry) ============ -->
+<section id="gallery" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Gallery</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Moments Along the Way</h2>
+    </div>
+    <div class="masonry">
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1200&q=80" src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=600&q=70" loading="lazy" alt="Congregation gathered in worship" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1445633629932-0029acc44e88?w=1200&q=80" src="https://images.unsplash.com/photo-1445633629932-0029acc44e88?w=600&q=70" loading="lazy" alt="Bible study group meeting" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=1200&q=80" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=70" loading="lazy" alt="Children's ministry activity" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1493397212122-2b85dda8106b?w=1200&q=80" src="https://images.unsplash.com/photo-1493397212122-2b85dda8106b?w=600&q=70" loading="lazy" alt="Community outreach event" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1200&q=80" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&q=70" loading="lazy" alt="Youth ministry gathering" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+      <div class="reveal"><img data-full="https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1200&q=80" src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=70" loading="lazy" alt="Worship service in session" class="gallery-img rounded-xl w-full cursor-pointer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LATEST UPDATES ============ -->
+<section id="updates" class="py-24 sm:py-32 bg-stone2">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center mb-14 max-w-2xl mx-auto">
+      <p class="reveal mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Latest Updates</p>
+      <h2 class="reveal font-display text-4xl sm:text-5xl font-semibold text-char">Following the Progress</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="reveal lift bg-white rounded-2xl overflow-hidden border border-black/5">
+        <div class="h-44 bg-brick/10 flex items-center justify-center text-brick text-3xl"><i class="fa-solid fa-hard-hat" aria-hidden="true"></i></div>
+        <div class="p-6">
+          <p class="mono text-xs uppercase tracking-widest text-brick mb-2">Construction Update</p>
+          <h3 class="font-display text-lg font-semibold mb-2">Site Survey Completed</h3>
+          <p class="text-char/60 text-sm leading-relaxed">Our engineering partners have completed the topographical survey of the site, clearing the way for architectural planning.</p>
+        </div>
+      </article>
+      <article class="reveal reveal-delay-1 lift bg-white rounded-2xl overflow-hidden border border-black/5">
+        <div class="h-44 bg-brick/10 flex items-center justify-center text-brick text-3xl"><i class="fa-solid fa-hands-praying" aria-hidden="true"></i></div>
+        <div class="p-6">
+          <p class="mono text-xs uppercase tracking-widest text-brick mb-2">Prayer Update</p>
+          <h3 class="font-display text-lg font-semibold mb-2">21 Days of Prayer</h3>
+          <p class="text-char/60 text-sm leading-relaxed">Our congregation completed 21 days of prayer over the project, seeking wisdom and provision ahead of groundbreaking.</p>
+        </div>
+      </article>
+      <article class="reveal reveal-delay-2 lift bg-white rounded-2xl overflow-hidden border border-black/5">
+        <div class="h-44 bg-brick/10 flex items-center justify-center text-brick text-3xl"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+        <div class="p-6">
+          <p class="mono text-xs uppercase tracking-widest text-brick mb-2">Fundraising Update</p>
+          <h3 class="font-display text-lg font-semibold mb-2">Crossing 12% of Our Goal</h3>
+          <p class="text-char/60 text-sm leading-relaxed">Thanks to early partners, we've now crossed 12% of our fundraising target — momentum is building.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="mono text-brick text-xs tracking-[0.3em] uppercase mb-4">Contact</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-semibold text-char mb-8">Let's Talk</h2>
+      <div class="space-y-6">
+        <div class="flex gap-4 items-center">
+          <div class="w-11 h-11 rounded-full bg-brick/10 text-brick flex items-center justify-center"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+          <div><p class="text-char/50 text-sm">Phone</p><p class="font-medium">+234 800 000 0000</p></div>
+        </div>
+        <div class="flex gap-4 items-center">
+          <div class="w-11 h-11 rounded-full bg-brick/10 text-brick flex items-center justify-center"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+          <div><p class="text-char/50 text-sm">Email</p><p class="font-medium">nehemiah@newcityassemblies.org</p></div>
+        </div>
+        <div class="flex gap-4 items-center">
+          <div class="w-11 h-11 rounded-full bg-brick/10 text-brick flex items-center justify-center"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+          <div><p class="text-char/50 text-sm">Location</p><p class="font-medium">Kaduna, Kaduna State, Nigeria</p></div>
+        </div>
+        <div class="flex gap-4 items-center">
+          <div class="w-11 h-11 rounded-full bg-brick/10 text-brick flex items-center justify-center"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+          <div><p class="text-char/50 text-sm">WhatsApp</p><p class="font-medium">+234 800 000 0000</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1 rounded-2xl overflow-hidden border border-black/10 h-80 md:h-full relative">
+      <div class="absolute inset-0 bg-slate/90 flex flex-col items-center justify-center text-stone gap-3">
+        <i class="fa-solid fa-map-location-dot text-4xl text-brass" aria-hidden="true"></i>
+        <p class="mono text-xs tracking-widest uppercase text-stone/70">Google Map Placeholder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink text-stone pt-20 pb-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid md:grid-cols-4 gap-10 mb-14">
+      <div class="md:col-span-2">
+        <a href="#hero" class="flex items-center gap-2.5 font-display text-lg font-semibold mb-4">
+          <img src="LOGO-PLACEHOLDER.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="New City Assemblies logo" class="w-9 h-9 object-contain rounded-sm">
+          <span class="w-9 h-9 rounded-sm bg-gradient-to-br from-brass to-brick items-center justify-center text-ink text-sm hidden"><i class="fa-solid fa-tower-observation" aria-hidden="true"></i></span>
+          Nehemiah Project
+        </a>
+        <p class="text-stone/60 text-sm max-w-sm leading-relaxed mb-5">A capital campaign of New City Assemblies, Kaduna — building a permanent home for worship, discipleship, and Kingdom impact.</p>
+        <div class="flex gap-3">
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-brass hover:text-ink hover:border-brass transition-colors"><i class="fa-brands fa-facebook-f text-sm" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-brass hover:text-ink hover:border-brass transition-colors"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-brass hover:text-ink hover:border-brass transition-colors"><i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center hover:bg-brass hover:text-ink hover:border-brass transition-colors"><i class="fa-brands fa-x-twitter text-sm" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div>
+        <p class="mono text-xs uppercase tracking-widest text-stone/40 mb-4">Quick Links</p>
+        <div class="flex flex-col gap-3 text-stone/70 text-sm">
+          <a href="#story" class="hover:text-brass transition-colors">Our Story</a>
+          <a href="#why" class="hover:text-brass transition-colors">Why This Project</a>
+          <a href="#leadership" class="hover:text-brass transition-colors">Leadership</a>
+          <a href="#progress" class="hover:text-brass transition-colors">Progress</a>
+          <a href="#faq" class="hover:text-brass transition-colors">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <p class="mono text-xs uppercase tracking-widest text-stone/40 mb-4">Get Involved</p>
+        <div class="flex flex-col gap-3 text-stone/70 text-sm">
+          <a href="#partner" class="hover:text-brass transition-colors">Become a Partner</a>
+          <a href="#give" class="hover:text-brass transition-colors">Bank Details</a>
+          <a href="#contact" class="hover:text-brass transition-colors">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between gap-4 items-center text-center sm:text-left">
+      <p class="text-stone/40 text-xs">© 2026 New City Assemblies. All rights reserved.</p>
+      <p class="font-display italic text-stone/50 text-sm">"So we built the wall... for the people had a mind to work." — Nehemiah 4:6</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<a href="https://wa.me/2347036376858" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="floating-btn fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-success text-white flex items-center justify-center text-2xl shadow-xl shadow-black/20">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+</a>
+<a href="#partner" aria-label="Become a Kingdom Partner" class="floating-btn hidden sm:flex fixed bottom-6 right-6 z-40 btn-primary text-white items-center gap-2 px-5 py-3.5 rounded-full shadow-xl shadow-black/20 font-semibold text-sm">
+  <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Become a Partner
+</a>
+<button id="backToTop" aria-label="Back to top" class="floating-btn fixed bottom-6 right-6 sm:right-auto sm:left-1/2 z-30 w-11 h-11 rounded-full bg-ink text-stone flex items-center justify-center shadow-xl opacity-0 pointer-events-none transition-opacity">
+  <i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i>
+</button>
+
+<!-- ============ TOAST ============ -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-ink text-stone px-6 py-3 rounded-full shadow-2xl flex items-center gap-2 text-sm font-medium">
+  <i class="fa-solid fa-circle-check text-brass" aria-hidden="true"></i>
+  <span id="toastMsg">Copied to clipboard</span>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox" class="fixed inset-0 bg-ink/95 z-[70] flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lightboxClose" aria-label="Close image viewer" class="absolute top-6 right-6 text-stone text-2xl w-11 h-11 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <img id="lightboxImg" src="" alt="" class="max-w-full max-h-full rounded-lg object-contain">
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Config: fundraising data (edit here) ---------- */
+  const campaign = { raised: 18450000, target: 150000000 };
+
+  /* ---------- Loading screen ---------- */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 600);
+  });
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    menuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-bars" aria-hidden="true"></i>' : '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+  }));
+
+  /* ---------- Sticky navbar background ---------- */
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    const backBtn = document.getElementById('backToTop');
+    if (window.scrollY > 600){ backBtn.classList.remove('opacity-0','pointer-events-none'); }
+    else { backBtn.classList.add('opacity-0','pointer-events-none'); }
+  };
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* ---------- Reveal on scroll (Intersection Observer) ---------- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ---------- Animated counters (Impact section) ---------- */
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1600;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.ticker[data-count]').forEach(el => countObserver.observe(el));
+
+  /* ---------- Fundraising progress: wall of bricks + numbers ---------- */
+  function formatNaira(n){ return n.toLocaleString('en-NG'); }
+  const percent = Math.min(100, Math.round((campaign.raised / campaign.target) * 100));
+  document.getElementById('targetAmount').textContent = formatNaira(campaign.target);
+
+  const wallGrid = document.getElementById('wallGrid');
+  const totalBricks = 100; // 5 rows x 20 columns
+  const filledBricks = Math.round((percent/100) * totalBricks);
+  for (let i = 0; i < totalBricks; i++){
+    const cell = document.createElement('div');
+    cell.className = 'brick-cell';
+    wallGrid.appendChild(cell);
+  }
+  const wallObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const cells = wallGrid.querySelectorAll('.brick-cell');
+      cells.forEach((cell, i) => {
+        if (i < filledBricks){
+          setTimeout(() => cell.classList.add('filled'), i * 18);
+        }
+      });
+      // animate numbers
+      const raisedEl = document.getElementById('raisedAmount');
+      const bar = document.getElementById('progressBar');
+      const pctEl = document.getElementById('progressPercent');
+      const duration = 1800;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now-start)/duration, 1);
+        const eased = 1 - Math.pow(1-progress, 3);
+        raisedEl.textContent = formatNaira(Math.round(eased * campaign.raised));
+        pctEl.textContent = Math.round(eased * percent);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      setTimeout(() => bar.style.width = percent + '%', 50);
+      wallObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.3 });
+  wallObserver.observe(document.getElementById('progress'));
+
+  /* ---------- Copy to clipboard + toast ---------- */
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const key = btn.dataset.copy;
+      const text = key === 'acc-name' ? document.getElementById('accName').textContent : document.getElementById('accNumber').textContent;
+      try {
+        await navigator.clipboard.writeText(text.trim());
+        showToast(key === 'acc-name' ? 'Account name copied' : 'Account number copied');
+      } catch(e){
+        showToast('Could not copy — please copy manually');
+      }
+    });
+  });
+
+  document.getElementById('downloadBookBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const countEl = document.getElementById('downloadCount');
+    const current = parseInt(countEl.textContent.replace(/,/g,''), 10);
+    countEl.textContent = (current + 1).toLocaleString('en-NG');
+    showToast('Your download will begin shortly');
+  });
+
+  /* ---------- Accordion ---------- */
+  document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('i');
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = '0px');
+      document.querySelectorAll('.accordion-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+      document.querySelectorAll('.accordion-btn').forEach(b => b.setAttribute('aria-expanded','false'));
+      if (!isOpen){
+        content.style.maxHeight = content.scrollHeight + 'px';
+        icon.style.transform = 'rotate(45deg)';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- Testimonial slider ---------- */
+  const track = document.getElementById('tTrack');
+  const slides = track.children.length;
+  const dotsWrap = document.getElementById('tDots');
+  let current = 0;
+  for (let i=0;i<slides;i++){
+    const dot = document.createElement('button');
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-stone/30';
+    dot.setAttribute('aria-label', 'Go to testimonial ' + (i+1));
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  }
+  function goTo(i){
+    current = i;
+    track.style.transform = `translateX(-${i*100}%)`;
+    [...dotsWrap.children].forEach((d,idx) => d.className = 'w-2.5 h-2.5 rounded-full ' + (idx===i ? 'bg-brass' : 'bg-stone/30'));
+  }
+  goTo(0);
+  setInterval(() => goTo((current+1) % slides), 6000);
+
+  /* ---------- Lightbox ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.dataset.full || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('show');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('show'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('show'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('show'); });
+
+})();
+</script>
+</body>
+</html>
